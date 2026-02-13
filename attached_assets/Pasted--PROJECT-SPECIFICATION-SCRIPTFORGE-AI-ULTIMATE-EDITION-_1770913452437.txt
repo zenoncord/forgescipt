@@ -1,0 +1,61 @@
+### PROJECT SPECIFICATION: SCRIPTFORGE AI (ULTIMATE EDITION)
+
+**1. CORE VISION & SYSTEM ROLE**
+Build a professional, production-grade SaaS platform called "ScriptForge AI." The app is a centralized workspace for developers to generate, test, version-control, and deploy automation scripts using the Gemini 3 Flash API. The UI must be ultra-modern, responsive, and developer-centric.
+
+**2. TECHNICAL ARCHITECTURE**
+- **Frontend:** Next.js 15 (App Router), React 19, Tailwind CSS.
+- **Components:** Shadcn/UI, Radix UI primitives, Framer Motion for animations.
+- **State Management:** TanStack Query (React Query) for server state, Zustand for local UI state.
+- **Backend/Auth:** Supabase (Auth, PostgreSQL, Storage).
+- **AI Engine:** Google Gemini 3 Flash (using the latest Google AI SDK).
+- **Code Editor:** Monaco Editor (VS Code engine) with full IntelliSense and multi-language support.
+
+**3. DETAILED USER AUTHENTICATION & PROFILE**
+- **Authentication:** Implement Supabase Auth with:
+  - Email/Password (with verification emails).
+  - Social Login: Google and GitHub.
+  - Protected Routes: Only authenticated users can access the /dashboard and /editor.
+- **User Profiles:** Store user metadata (Avatar, Bio, API Usage Stats) in a `profiles` table.
+
+**4. THE AI SCRIPT WORKSPACE (CORE FEATURE)**
+- **Prompt Interface:** A sophisticated "Command Center" input that supports:
+  - "Natural Language to Script" conversion.
+  - Model Temperature slider ($0.0$ to $2.0$).
+  - "Thinking Level" selector (Gemini 3 Flash specific: Flash-Thinking vs Standard).
+  - Language Selector (Python, JavaScript, Bash, PowerShell, SQL, YAML, Rust).
+- **Gemini 3 Flash Integration:** - Implementation of "System Instructions" to force the AI to only output clean code.
+  - Enable "Agentic Tools" if possible: Allow the AI to suggest library dependencies (requirements.txt or package.json).
+  - Real-time streaming of AI responses using Server-Sent Events (SSE).
+
+**5. THE EDITOR & REFINEMENT SUITE**
+- **Live Preview/Split View:** A split-screen interface with the prompt on the left and the Monaco Editor on the right.
+- **Script Refinement:** A "Refine" sidebar where users can chat with the code (e.g., "Add error handling," "Make it more efficient").
+- **Version History:** Track changes to a script. Allow users to "Revert" to a previous AI-generated version.
+- **Execution Sandbox:** (Optional/Mock) A button to "Check Syntax" using a backend linter.
+
+**6. SCRIPT LIBRARY & MANAGEMENT**
+- **Database Schema (`scripts` table):**
+  - `id`, `user_id`, `title`, `description`, `code_content`, `language`, `is_public`, `created_at`.
+- **Dashboard:** A grid/list view of all saved scripts with:
+  - Search (Fuzzy search via Fuse.js or Postgres).
+  - Tags/Folders for organization.
+  - "One-click Copy" and "Export as File" buttons.
+
+**7. UI/UX & DESIGN SYSTEM**
+- **Theme:** "Deep Space" (Dark Mode by default).
+  - Primary: Neon Cyan (`#00f2ff`).
+  - Background: Obsidian Black (`#050505`).
+  - Borders: Slate-800 with subtle glow on hover.
+- **Interactions:** - Skeleton loaders for AI generation.
+  - "Toast" notifications for every action (Success: "Script Saved", Error: "API Limit Reached").
+  - Micro-interactions: Buttons should have a subtle "press" effect.
+
+**8. SECURITY & PERFORMANCE**
+- **API Security:** Never expose the Gemini API Key on the client side. All AI calls must go through a Next.js API Route (`/api/generate`).
+- **Rate Limiting:** Implement a basic rate limiter to prevent users from spamming the Gemini API.
+- **SEO:** Optimized Meta tags for a "SaaS Product" look.
+
+**INITIAL TASK:** 1. Initialize the Next.js project with Tailwind and Shadcn.
+2. Set up the Supabase client and the Auth flows (Sign-in/Sign-up pages).
+3. Create the Main Dashboard layout with a sidebar and a top navigation bar.
